@@ -1,0 +1,40 @@
+.error-message {
+    color: #ff3333;
+    background-color: rgba(255, 51, 51, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.error-container {
+    background-color: #1E1E1E;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    color: white;
+}
+
+.error-container h2 {
+    color: #ff3333;
+    margin-bottom: 1rem;
+}
+
+.error-container button {
+    background-color: #ff3333;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.error-container button:hover {
+    background-color: #ff4444;
+    box-shadow: 0 0 15px rgba(255, 51, 51, 0.4);
+}

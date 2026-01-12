@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HubTune Logo Generator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #000;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #ff0000;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+        .canvas-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        canvas {
+            border: 3px solid #333;
+            background: #000;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        button {
+            background: linear-gradient(to bottom, #ff3b3b, #ff0000);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 0, 0, 0.3);
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 0, 0, 0.5);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .generate-all {
+            background: linear-gradient(to bottom, #4CAF50, #45a049);
+            width: 100%;
+            max-width: 300px;
+            margin: 20px auto;
+            display: block;
+        }
+        .instructions {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border: 1px solid #333;
+        }
+        .instructions h2 {
+            color: #ff0000;
+            margin-bottom: 15px;
+        }
+        .instructions ol {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+        .instructions li {
+            margin: 10px 0;
+        }
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .preview-item {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+        .preview-item img {
+            width: 100%;
+            height: auto;
+            border: 2px solid #333;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .status {
+            text-align: center;
+            padding: 15px;
+            background: #1a1a1a;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎵 HubTune Logo Generator</h1>
+        <p class="subtitle">Generate PWA icons with the official HubTune logo design</p>
+        
+        <div class="canvas-container">
+            <canvas id="logoCanvas" width="512" height="512"></canvas>
+        </div>
+        
+        <div class="controls">
+            <button onclick="generateLogo(512)">512×512</button>
+            <button onclick="generateLogo(192)">192×192</button>
+            <button onclick="generateLogo(180)">180×180 (Apple)</button>
+            <button onclick="generateLogo(144)">144×144</button>
+            <button onclick="generateLogo(96)">96×96</button>
+            <button onclick="generateLogo(48)">48×48</button>
+        </div>
+        
+        <button class="generate-all" onclick="generateAll()">🚀 Generate All Sizes</button>
+        
+        <div class="status" id="status"></div>
+        
+        <div class="instructions">
+            <h2>📋 Instructions</h2>
+            <ol>
+                <li>Click "Generate All Sizes" or individual size buttons</li>
+                <li>PNG files will automatically download</li>
+                <li>Move downloaded files to the <code>public</code> folder:
+                    <ul style="margin-top: 10px; margin-left: 20px;">
+                        <li><code>logo512.png</code> → Replace <code>public/logo512.png</code></li>
+                        <li><code>logo192.png</code> → Replace <code>public/logo192.png</code></li>
+                        <li><code>logo180.png</code> → Can be used for Apple touch icon</li>
+                    </ul>
+                </li>
+                <li>After replacing files, rebuild your app: <code>npm run build</code></li>
+            </ol>
+        </div>
+        
+        <div class="preview-grid" id="previewGrid"></div>
+    </div>
+
+    <script>
+        const statusEl = document.getElementById('status');
+        const previewGrid = document.getElementById('previewGrid');
+        
+        function updateStatus(message, isSuccess = true) {
+            statusEl.textContent = message;
+            statusEl.style.color = isSuccess ? '#4CAF50' : '#ff0000';
+            statusEl.style.borderColor = isSuccess ? '#4CAF50' : '#ff0000';
+        }
+        
+        function generateLogo(size) {
+            const canvas = document.getElementById('logoCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size
+            canvas.width = size;
+            canvas.height = size;
+            
+            // Clear canvas with black background
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, size, size);
+            
+            // Calculate dimensions based on size (proportional to 512x512)
+            const boxWidth = size * 0.273;      // Red box width
+            const boxHeight = size * 0.234;      // Red box height
+            const boxX = size * 0.1875;          // Red box X position
+            const boxY = size * 0.383;           // Red box Y position
+            const borderRadius = size * 0.023;  // Rounded corner radius
+            
+            // Draw red rounded rectangle for "Hub"
+            ctx.fillStyle = '#FF0000';
+            ctx.beginPath();
+            ctx.moveTo(boxX + borderRadius, boxY);
+            ctx.lineTo(boxX + boxWidth - borderRadius, boxY);
+            ctx.quadraticCurveTo(boxX + boxWidth, boxY, boxX + boxWidth, boxY + borderRadius);
+            ctx.lineTo(boxX + boxWidth, boxY + boxHeight - borderRadius);
+            ctx.quadraticCurveTo(boxX + boxWidth, boxY + boxHeight, boxX + boxWidth - borderRadius, boxY + boxHeight);
+            ctx.lineTo(boxX + borderRadius, boxY + boxHeight);
+            ctx.quadraticCurveTo(boxX, boxY + boxHeight, boxX, boxY + boxHeight - borderRadius);
+            ctx.lineTo(boxX, boxY + borderRadius);
+            ctx.quadraticCurveTo(boxX, boxY, boxX + borderRadius, boxY);
+            ctx.closePath();
+            ctx.fill();
+            
+            // Set font properties
+            const fontSize = size * 0.141; // Proportional font size
+            ctx.font = `bold ${fontSize}px Arial, sans-serif`;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            // Draw "Hub" text centered in red box
+            const hubX = boxX + boxWidth / 2;
+            const hubY = boxY + boxHeight / 2;
+            ctx.fillText('Hub', hubX, hubY);
+            
+            // Draw "Tune" text to the right of the box
+            ctx.textAlign = 'left';
+            const tuneX = boxX + boxWidth + size * 0.039; // Gap between box and text
+            const tuneY = boxY + boxHeight / 2;
+            ctx.fillText('Tune', tuneX, tuneY);
+            
+            // Download the image
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `logo${size}.png`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                updateStatus(`✅ Generated and downloaded logo${size}.png`);
+                
+                // Add preview
+                const previewItem = document.createElement('div');
+                previewItem.className = 'preview-item';
+                previewItem.innerHTML = `
+                    <div style="font-weight: bold; color: #ff0000;">${size}×${size}</div>
+                    <img src="${url}" alt="${size}×${size} logo" style="max-width: 120px; max-height: 120px;">
+                `;
+                previewGrid.appendChild(previewItem);
+            }, 'image/png');
+        }
+        
+        function generateAll() {
+            updateStatus('🔄 Generating all logo sizes...');
+            const sizes = [512, 192, 180, 144, 96, 48];
+            sizes.forEach((size, index) => {
+                setTimeout(() => {
+                    generateLogo(size);
+                    if (index === sizes.length - 1) {
+                        setTimeout(() => {
+                            updateStatus('✅ All logos generated! Check your downloads folder.');
+                        }, 1000);
+                    }
+                }, index * 600);
+            });
+        }
+        
+        // Generate default 512x512 preview on load
+        window.addEventListener('load', () => {
+            generateLogo(512);
+            updateStatus('👆 Click "Generate All Sizes" to create all PWA icons');
+        });
+    </script>
+</body>
+</html>
