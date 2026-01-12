@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HubTune Logo Generator</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        canvas {
+            border: 2px solid #333;
+            margin: 20px 0;
+            background: #000;
+        }
+        button {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #cc0000;
+        }
+        .preview {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .preview-item {
+            text-align: center;
+        }
+        .preview-item img {
+            border: 1px solid #333;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>HubTune Logo Generator</h1>
+        <p>This page generates PNG logos for PWA icons. Open this file in a browser and click the buttons to download.</p>
+        
+        <canvas id="logoCanvas" width="512" height="512"></canvas>
+        
+        <div>
+            <button onclick="generateLogo(512)">Generate 512x512</button>
+            <button onclick="generateLogo(192)">Generate 192x192</button>
+            <button onclick="generateLogo(180)">Generate 180x180 (Apple)</button>
+            <button onclick="generateLogo(144)">Generate 144x144</button>
+            <button onclick="generateLogo(96)">Generate 96x96</button>
+            <button onclick="generateLogo(48)">Generate 48x48</button>
+        </div>
+        
+        <div class="preview" id="preview"></div>
+    </div>
+
+    <script>
+        function generateLogo(size) {
+            const canvas = document.getElementById('logoCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size
+            canvas.width = size;
+            canvas.height = size;
+            
+            // Clear canvas with black background
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, size, size);
+            
+            // Calculate dimensions based on size
+            const boxWidth = size * 0.273; // ~140/512
+            const boxHeight = size * 0.234; // ~120/512
+            const boxX = size * 0.1875; // ~96/512
+            const boxY = size * 0.383; // ~196/512
+            const borderRadius = size * 0.023; // ~12/512
+            
+            // Draw red box for "Hub"
+            ctx.fillStyle = '#FF0000';
+            roundRect(ctx, boxX, boxY, boxWidth, boxHeight, borderRadius);
+            ctx.fill();
+            
+            // Set font properties
+            const fontSize = size * 0.141; // ~72/512
+            ctx.font = `bold ${fontSize}px Arial, sans-serif`;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            // Draw "Hub" text in red box
+            const hubX = boxX + boxWidth / 2;
+            const hubY = boxY + boxHeight / 2;
+            ctx.fillText('Hub', hubX, hubY);
+            
+            // Draw "Tune" text to the right
+            ctx.textAlign = 'left';
+            const tuneX = boxX + boxWidth + size * 0.039; // gap
+            const tuneY = boxY + boxHeight / 2;
+            ctx.fillText('Tune', tuneX, tuneY);
+            
+            // Download the image
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `logo${size}.png`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                // Add preview
+                const preview = document.getElementById('preview');
+                const previewItem = document.createElement('div');
+                previewItem.className = 'preview-item';
+                previewItem.innerHTML = `
+                    <div>${size}x${size}</div>
+                    <img src="${url}" alt="${size}x${size} logo" style="width: ${Math.min(size, 150)}px; height: ${Math.min(size, 150)}px;">
+                `;
+                preview.appendChild(previewItem);
+            });
+        }
+        
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+        
+        // Generate default 512x512 on load
+        window.addEventListener('load', () => {
+            generateLogo(512);
+        });
+    </script>
+</body>
+</html>
+

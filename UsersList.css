@@ -1,0 +1,43 @@
+.users-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    padding: 16px;
+}
+
+.user-card {
+    background: #0f0f0f;
+    color: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    border: 1px solid #222;
+}
+
+.user-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-weight: 700;
+}
+
+.user-email {
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.empty {
+    padding: 20px;
+    color: #888;
+}

@@ -1,0 +1,20 @@
+.follow-btn { @apply px-4 py-2 rounded-lg font-semibold text-white transition-transform; transform: translateZ(0); }
+.follow-btn:hover { transform: scale(1.05); filter: drop-shadow(0 0 10px rgba(255,45,45,.6)); }
+.msg-btn { @apply w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center border border-white/20; }
+.msg-btn:hover { filter: drop-shadow(0 0 8px rgba(255,255,255,.35)); }
+
+.stat-card { @apply text-center bg-zinc-900/60 rounded-xl p-3 border border-zinc-800; }
+.stat-value { @apply text-xl font-bold text-white; }
+.stat-label { @apply text-xs text-zinc-400; }
+
+.badge-card { @apply flex flex-col items-center justify-center gap-1 rounded-xl py-3 bg-zinc-900/60 border border-zinc-800; animation: glow 2s ease-in-out infinite alternate; }
+.glow-gold { box-shadow: 0 0 18px rgba(201,162,63,.45); }
+.glow-blue { box-shadow: 0 0 18px rgba(0,168,255,.4); }
+.glow-gold-soft { box-shadow: 0 0 18px rgba(212,175,55,.35); }
+.glow-silver { box-shadow: 0 0 18px rgba(192,192,192,.35); }
+.glow-bronze { box-shadow: 0 0 18px rgba(205,127,50,.35); }
+
+.play-pill { @apply px-3 py-1 rounded-full text-sm font-semibold text-white; background: #FF2D2D; }
+.play-pill:hover { filter: drop-shadow(0 0 8px rgba(255,45,45,.6)); }
+
+@keyframes glow { from { transform: translateZ(0) scale(1); } to { transform: translateZ(0) scale(1.03); } }

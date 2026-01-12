@@ -1,0 +1,14 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Black background -->
+  <rect width="512" height="512" fill="#000000"/>
+  
+  <!-- Red box for "Hub" -->
+  <rect x="96" y="196" width="140" height="120" rx="12" fill="#FF0000"/>
+  
+  <!-- "Hub" text in white -->
+  <text x="166" y="272" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">Hub</text>
+  
+  <!-- "Tune" text in white (to the right of red box) -->
+  <text x="276" y="256" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="#FFFFFF" dominant-baseline="central">Tune</text>
+</svg>
+
